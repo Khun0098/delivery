@@ -302,7 +302,7 @@ function abrirDados(){
 
 const FORMA={pix:'Pix',cartao:'Cartão',dinheiro:'Dinheiro'};
 let codigoPedido='';
-function gerarCodigoPedido(){const bytes=new Uint8Array(6);try{crypto.getRandomValues(bytes);}catch(e){for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);}return 'PAP-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();}
+function gerarCodigoPedido(){return String(Math.floor(1000+Math.random()*9000));}
 function textoPedido(){
   const L=['*Pedido - Açaí Papum*',''];
   L.push('Código do pedido: *'+codigoPedido+'*');
