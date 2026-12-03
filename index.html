@@ -304,7 +304,8 @@ const FORMA={pix:'Pix',cartao:'Cartão',dinheiro:'Dinheiro'};
 let codigoPedido='';
 function gerarCodigoPedido(){const bytes=new Uint8Array(6);try{crypto.getRandomValues(bytes);}catch(e){for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);}return 'PAP-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();}
 function textoPedido(){
-  const L=['*Pedido - Açaí Papum*',''];\n  L.push('Código do pedido: *'+codigoPedido+'*');
+  const L=['*Pedido - Açaí Papum*',''];
+  L.push('Código do pedido: *'+codigoPedido+'*');
   sacola.forEach(l=>{ L.push(`${l.qtd}x ${POR_ID[l.id].nome} - ${R(precoLinha(l))}`); resumoLinha(l).forEach(p=>L.push('   '+p)); });
   L.push('', `Total: ${R(subtotal())} (entrega grátis)`, '');
   L.push(`Cliente: ${dados.nome}`,`WhatsApp: ${dados.tel}`);
