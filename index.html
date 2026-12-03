@@ -96,9 +96,9 @@ footer{padding-block:34px 140px;color:var(--muted);font-size:14px;text-align:cen
 .barra button{display:flex;width:100%;max-width:608px;margin:0 auto;justify-content:space-between;align-items:center;background:var(--lime);color:var(--lime-fg);border:0;border-radius:14px;padding:15px 18px;font-weight:800;font-size:17px;box-shadow:0 6px 20px rgba(58,17,97,.35)}
 /* folhas */
 .veu{position:fixed;inset:0;z-index:20;background:rgba(15,5,25,.6);display:flex;align-items:flex-end;justify-content:center}
-.folha{background:var(--surface);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
-.folha>form{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden}
-.folha .corpo{min-height:0;flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));flex:1}
+.veu{height:100vh;height:100dvh;overflow:hidden;touch-action:pan-y;align-items:flex-end}\n.folha{background:var(--surface);width:100%;max-width:640px;height:92vh;height:92dvh;max-height:calc(100dvh - env(safe-area-inset-top,0px));min-height:0;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;flex:0 1 auto}
+.folha>form{display:flex;flex:1 1 0%;flex-direction:column;min-height:0;height:100%;overflow:hidden}
+.folha .corpo{min-height:0;height:0;flex:1 1 0%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));flex:1}
 .folha .pe{padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
 .folha .cab{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 0}
 .x{border:0;background:var(--bg);border-radius:50%;width:38px;height:38px;font-size:20px;line-height:1;flex:none}
@@ -296,12 +296,12 @@ function abrirDados(){
     else if(dados.tel.replace(/\D/g,'').length<10) m='Informe o WhatsApp com DDD.';
     else if(dados.tipo==='entrega'&&(dados.rua.length<3||dados.bairro.length<2)) m='Informe a rua, o número e o bairro para entrega.';
     if(m){ const er=$('#err'); er.textContent=m; er.hidden=false; return; }
-    salvarDados(); abrirConfirmacao(); });
+    salvarDados(); codigoPedido=gerarCodigoPedido(); abrirConfirmacao(); });
 }
 
 const FORMA={pix:'Pix',cartao:'Cartão',dinheiro:'Dinheiro'};
-function textoPedido(){
-  const L=['*Pedido - Açaí Papum*',''];
+let codigoPedido='';\nfunction gerarCodigoPedido(){const bytes=new Uint8Array(6);try{crypto.getRandomValues(bytes);}catch(e){for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);}return 'PAP-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();}\nfunction textoPedido(){
+  const L=['*Pedido - Açaí Papum*',''];\n  L.push('Código do pedido: *'+codigoPedido+'*');
   sacola.forEach(l=>{ L.push(`${l.qtd}x ${POR_ID[l.id].nome} - ${R(precoLinha(l))}`); resumoLinha(l).forEach(p=>L.push('   '+p)); });
   L.push('', `Total: ${R(subtotal())} (entrega grátis)`, '');
   L.push(`Cliente: ${dados.nome}`,`WhatsApp: ${dados.tel}`);
@@ -320,7 +320,7 @@ function abrirConfirmacao(){
   <div class="pe"><button class="btn" type="button" id="voltar" style="background:var(--bg);color:var(--fg);flex:0 0 auto">Voltar</button>
   ${zap?`<a class="btn lime" id="enviar" href="${zap}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>`:`<button class="btn lime" type="button" id="copiar" style="justify-content:center">Copiar pedido</button>`}</div>`);
   $('#voltar').onclick=abrirDados;
-  const fim=()=>{ sacola=[]; salvar(); barra(); };
+  const fim=()=>{ sacola=[]; codigoPedido=''; salvar(); barra(); };
   if(zap) $('#enviar').addEventListener('click',()=>setTimeout(fim,400));
   else $('#copiar').onclick=async()=>{
     let ok=false; try{ await navigator.clipboard.writeText(txt); ok=true; }catch(e){}
