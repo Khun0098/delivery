@@ -31,6 +31,38 @@ label{display:block;font-size:13px;font-weight:700;color:var(--mu);margin-top:10
 textarea.g{min-height:120px;font:14px/1.4 ui-monospace,Menlo,monospace}
 small{color:var(--mu)}
 #login{max-width:360px;margin:18vh auto 0}
+
+/* Painel compacto e confortável em telas pequenas */
+@media(max-width:520px){
+ body{font-size:15px;line-height:1.4}
+ .w{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ h1{font-size:19px}h2{font-size:16px}
+ .bar{margin-left:calc(-1*max(10px,env(safe-area-inset-left)));margin-right:calc(-1*max(10px,env(safe-area-inset-right)));padding:9px max(10px,env(safe-area-inset-left));gap:6px}
+ .bar h1{flex:1 1 100%;min-width:0;font-size:18px}
+ .bar .b{padding:8px 10px;font-size:13px}
+ #est{flex:1 1 100%;font-size:12px!important;order:5}
+ .tabs{gap:5px;margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+ .tabs button{flex:0 0 auto;padding:7px 11px;font-size:13px}
+ .card{padding:10px;border-radius:10px;margin-bottom:9px}
+ .row{gap:7px}.row>*{min-width:0;flex-basis:calc(50% - 7px)}
+ label{font-size:12px;margin-top:8px}
+ input,textarea,select{padding:9px 10px;font-size:16px}
+ .cab{gap:6px}.cab>input{min-width:0;font-size:14px}
+ .foto{width:64px;height:64px}
+ .chk{font-size:13px}
+ .b{padding:9px 11px;font-size:14px}
+ .b.s{padding:7px 9px;font-size:13px}
+ .msg{padding:9px 11px;font-size:13px}
+ textarea.g{min-height:105px;font-size:13px}
+ #login{margin:12vh auto 0}
+}
+@media(max-width:360px){
+ .w{padding-left:8px;padding-right:8px}
+ .bar .b{padding:7px 8px;font-size:12px}
+ .card{padding:9px}
+ .row>*{flex-basis:100%}
+ .foto{width:56px;height:56px}
+}
 </style></head><body>
 <div class="w" id="login"><div class="card"><h1>Painel do cardápio</h1><label>E-mail<input id="email" type="email" autocomplete="username" value="cria2011.gamer@gmail.com"></label><label>Senha<input id="cod" type="password" autocomplete="current-password"></label><p id="le" class="msg e" hidden>Não foi possível entrar. Confira e-mail, senha e acesso de administrador.</p><p><button class="b p" id="entrar" type="button" style="width:100%">Entrar</button></p></div></div>
 <div class="w" id="app" hidden>
